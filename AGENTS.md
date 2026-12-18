@@ -14,6 +14,18 @@ application configuration, databases and dashboards in the consuming projects.
 - Update the progress table when a phase reaches its acceptance criteria.
   Distinguish proposals from decisions the maintainer has approved.
 
+## Independent review before every pull request
+
+- Before opening any PR, including a draft, ask a fresh subagent that did
+  not author the changes to review the complete diff against its target branch.
+  Include the tests and any relevant compatibility or protocol requirements.
+- Resolve blocking findings, add regression tests for confirmed bugs and
+  rerun the affected checks. Have an independent subagent review the revised
+  diff before opening the PR or pushing follow-up changes to an open PR.
+- Summarize the review, fixes, remaining risks and verification in the PR.
+  If independent review is unavailable, report the blocker and wait to open
+  the PR. The maintainer still decides when to merge.
+
 ## Compatibility
 
 - Keep the Python package runnable while it serves as the reference.
