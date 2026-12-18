@@ -1,0 +1,65 @@
+[
+  {
+    "name": "no_sync",
+    "input": "010203",
+    "result": "INCOMPLETE",
+    "remaining": "",
+    "frame": null
+  },
+  {
+    "name": "partial_header",
+    "input": "FF550001",
+    "result": "INCOMPLETE",
+    "remaining": "550001",
+    "frame": null
+  },
+  {
+    "name": "partial_body",
+    "input": "550001000570",
+    "result": "INCOMPLETE",
+    "remaining": "550001000570",
+    "frame": null
+  },
+  {
+    "name": "missing_crc",
+    "input": "55000100057008",
+    "result": "INCOMPLETE",
+    "remaining": "55000100057008",
+    "frame": null
+  },
+  {
+    "name": "header_crc",
+    "input": "55000100057108385500010004770107",
+    "result": "CRC_MISMATCH",
+    "remaining": "5500010004770107",
+    "frame": null
+  },
+  {
+    "name": "data_crc",
+    "input": "55000100057008395500010004770107",
+    "result": "CRC_MISMATCH",
+    "remaining": "5500010004770107",
+    "frame": null
+  },
+  {
+    "name": "leading_noise",
+    "input": "0000FF5500010005700838",
+    "result": "OK",
+    "remaining": "",
+    "frame": "5500010005700838"
+  },
+  {
+    "name": "two_frames",
+    "input": "55000100057008385500010004770107",
+    "result": "OK",
+    "remaining": "5500010004770107",
+    "frame": "5500010005700838"
+  },
+  {
+    "name": "sync_in_payload",
+    "input": "5500050102DB00FF9E55000A79FFFFFFFFFFFFFF",
+    "result": "OK",
+    "remaining": "FFFFFFFFFFFFFF",
+    "frame": "5500050102DB00FF9E55000A79"
+  }
+]

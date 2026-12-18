@@ -1,0 +1,140 @@
+# ESP3 migration to Go
+
+The goal is an independent Go module at `github.com/yusufcanb/esp3`. Consumers
+should be able to read and write EnOcean telegrams without a Python runtime.
+The Python package stays available during the port.
+
+**Current step — Phase 0.** The compatibility suite is ready for review.
+The API below is a proposal. Review it before implementing the Go module.
+
+## Branches and milestones
+
+Use `migration/golang` as the integration branch. Start each branch below from
+it and open a pull request back to it. Keep `master` stable until the maintainer
+approves the final switch. Keep existing consumers pinned during the migration.
+
+| Phase | Branch | Completion criteria | Status |
+| --- | --- | --- | --- |
+| 0. Reference behavior | `migration/baseline` | Python tests pass, reference frames and catalog are verified, API agreed | API review pending |
+| 1. Framing | `migration/protocol` | Module builds. CRC-8, framing, stream recovery and round trips pass packet and stream vectors. Fuzz truncated and malformed inputs. | Planned |
+| 2. Telegrams | `migration/radio` | ERP1, RPS, 1BS, 4BS, VLD, sender and destination IDs, status, teach-in, UTE replies, response and event metadata match the reference. | Planned |
+| 3. Equipment profiles | `migration/eep` | Load all 57 profiles. Decode all 68 layouts and reproduce outbound frames, including command and direction selection. | Planned |
+| 4. Communication | `migration/transport` | Serial and TCP support concurrent send and receive, cancellation, base ID and version requests, and teach-in handling. Test with simulated peers. | Planned |
+| 5. Verification | `migration/testing` | Run compatibility, race, fuzz and benchmark checks. Record Linux ARM64 build results and a real serial device smoke test separately. | Planned |
+| 5. Automation | `migration/ci` | Run Go checks on migration PRs and retain Python checks during the transition. | Planned |
+| 5. Usage | `migration/docs` | Compile examples for receiving a reading, sending a command and handling teach-in. Document the migration and any differences. | Planned |
+| 6. Release review | `migration/golang` | Review the public API, hardware results and rollback path. Preserve the Python revision and seek approval for the final PR and release. | Planned |
+
+## Reference behavior
+
+The reference is [Python commit b3e37c3](https://github.com/yusufcanb/esp3/commit/b3e37c3ff4d439ed65607d9dadb03dd4c914b8f6).
+It has 33 original tests. The baseline adds six tests in
+[tests/test_compatibility.py](tests/test_compatibility.py).
+The checked-in JSON files are independent of the test runner and can be
+consumed directly by Go tests.
+
+| File | Cases | What to compare |
+| --- | ---: | --- |
+| [packets.json](testdata/packets.json) | 19 | Full frame, type, data, optional bytes, radio metadata, UTE reply, response and event fields. Includes an opaque packet with 256 data bytes. |
+| [streams.json](testdata/streams.json) | 9 | One parsing step on the input, including leading noise, incomplete input, both CRC errors, the next frame and remaining bytes. |
+| [profiles.json](testdata/profiles.json) | 68 | One frame per EEP, direction and command combination. Compare 211 ordered fields including raw values, scaled readings, labels, descriptions and units. |
+| [transmit.json](testdata/transmit.json) | 15 | Build a frame from raw data or from EEP values, addressing and learn mode. Compare every byte, including both checksums. |
+
+Frame and data strings use uppercase hex. Device IDs use colon-separated hex
+bytes. EEP names use hex RORG-FUNC-TYPE. Selectors and raw readings are JSON
+numbers. Preserve boolean, string and numeric value types. Compare scaled
+numbers with a small floating-point tolerance in Go. Compare wire bytes exactly.
+
+The packet and transmit cases come from the original protocol tests plus a
+synthetic long frame. The profile fixtures combine existing test frames with
+synthetic payloads populated from the XML field offsets and ranges. Expected
+readings were captured using the original Python decoder before editing the XML.
+For example, the D2-14-41 case exercises a 17-bit illumination value of 70000 lx
+and signed acceleration scales. The A5-09-09 case maps raw 102 to 800 ppm.
+These are software examples. Real device verification remains open.
+
+The original parser uses BeautifulSoup in HTML mode. It tolerates a stray comma
+on the CO2 field and folds the capitalized latitude `Shortcut` attribute to
+lowercase. The baseline corrects both in the shared XML. A strict XML test
+checks every selector and ordered shortcut against the reference files.
+
+## Reproduce the baseline
+
+Run from the repository root with Python 3.11. The original tests depend on
+`nose`, which imports the `imp` module removed in Python 3.12.
+
+```sh
+python3.11 -m venv venv
+. venv/bin/activate
+python -m pip install -r requirements.txt nose==1.3.7 pytest
+python -m pytest -q
+```
+
+For a quick fixture-only check, run
+`python -m unittest discover -s tests -p test_compatibility.py`.
+The tests also replay each packet at every possible split between bytes.
+They do not require a serial port or network connection.
+
+To add a case, start with an input from the Python tests or construct a
+synthetic frame. Use the reference commit to record the result of
+`Packet.parse_msg`, `parse_eep` or `RadioPacket.create` as appropriate.
+Check the wire bytes and decoded values independently before adding the case.
+Never regenerate expected values from the Go implementation being evaluated.
+
+## Proposed Go API for review
+
+Use three packages. Dependencies point from `eep` and `transport` into `esp3`.
+The core stays independent of the profile catalog and serial driver.
+
+| Package | Proposed surface | Python behavior covered |
+| --- | --- | --- |
+| `esp3` | `Packet{Type, Data, Optional}`, `Packet.MarshalBinary()`, `NewDecoder(io.Reader)`, `Decoder.Decode()` | Packet building, stream parsing, CRC checks and unknown packet types |
+| `esp3` | `Packet.Radio()`, `Packet.Response()`, `Packet.Event()`, `Radio.UTEResponse(...)` | Typed views of a validated frame and teach-in reply construction |
+| `eep` | `ParseProfile("D2-14-41")`, `Profile.Decode(radio)`, `Profile.Encode(...)` | Profile selection by RORG, function, type, direction and command. Return ordered readings with shortcut, raw value, value, description and unit. |
+| `transport` | `OpenSerial(path)`, `NewConn(io.ReadWriteCloser)`, `Receive(ctx)`, `Send(ctx, packet)`, `Close()` | 57600 baud serial and TCP via `net.Conn`. A controller request must preserve unrelated incoming telemetry. |
+
+This example reads a single known radio packet inside a function returning an error.
+
+```go
+profile, err := eep.ParseProfile("D2-14-41")
+if err != nil {
+    return err
+}
+packet, err := esp3.NewDecoder(reader).Decode()
+if err != nil {
+    return err
+}
+radio, err := packet.Radio()
+if err != nil {
+    return err
+}
+readings, err := profile.Decode(radio)
+if err != nil {
+    return err
+}
+for _, reading := range readings {
+    fmt.Println(reading.Shortcut, reading.Value, reading.Unit)
+}
+return nil
+```
+
+Reuse one decoder for the lifetime of a stream. In a continuous loop, dispatch
+by type before decoding radio metadata and choose the configured profile
+for each sender.
+
+### Decisions before implementation
+
+1. **Framing and errors.** Keep raw packets usable even when a typed view
+   cannot be decoded. For instance, Python can build an ERP1 packet without
+   optional bytes but indexes missing data on receipt. Propose a typed error
+   from `Radio()` in that case. Check the header CRC before trusting lengths
+   and allow callers to resume after a corrupt frame.
+2. **Profile catalog.** Embed the shared XML once with `go:embed`. While
+   Python still uses `enocean/protocol/EEP.xml`, a small Go package in that
+   directory can expose the embedded data to `eep`. Keep the core independent
+   of this package.
+3. **Teach-in policy.** Python answers UTE queries automatically by default.
+   Propose explicit opt-in for automatic replies in Go. Preserve the ability to
+   build the same reply bytes manually. Confirm this default before Phase 4.
+
+No Go module, hardware validation or release is included in Phase 0.

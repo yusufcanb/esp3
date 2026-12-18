@@ -1,0 +1,136 @@
+[
+  {
+    "name": "raw_no_optional",
+    "type": 1,
+    "data": "A500000000DEADBEEF00",
+    "optional": "",
+    "frame": "55000A000180A500000000DEADBEEF0018"
+  },
+  {
+    "name": "raw_with_optional",
+    "type": 1,
+    "data": "A500000000DEADBEEF00",
+    "optional": "03FFFFFFFFFF00",
+    "frame": "55000A0701EBA500000000DEADBEEF0003FFFFFFFFFF00E4"
+  },
+  {
+    "name": "valve_status",
+    "eep": "A5-20-01",
+    "sender": "DE:AD:BE:EF",
+    "destination": "FF:FF:FF:FF",
+    "learn": true,
+    "direction": 1,
+    "values": {"CV": 50, "TMP": 21.5, "ES": "true"},
+    "frame": "55000A0701EBA532208900DEADBEEF0003FFFFFFFFFF0043"
+  },
+  {
+    "name": "valve_setpoint",
+    "eep": "A5-20-01",
+    "sender": "DE:AD:BE:EF",
+    "destination": "FF:FF:FF:FF",
+    "learn": true,
+    "direction": 2,
+    "values": {"SP": 50},
+    "frame": "55000A0701EBA532000000DEADBEEF0003FFFFFFFFFF0080"
+  },
+  {
+    "name": "temperature",
+    "eep": "A5-02-05",
+    "sender": "01:81:B7:44",
+    "destination": "FF:FF:FF:FF",
+    "learn": false,
+    "values": {"TMP": 26.666666666666668},
+    "frame": "55000A0701EBA5000055080181B7440003FFFFFFFFFF005C"
+  },
+  {
+    "name": "temperature_learn",
+    "eep": "A5-02-05",
+    "sender": "01:81:B7:44",
+    "destination": "FF:FF:FF:FF",
+    "learn": true,
+    "values": {"TMP": 26.666666666666668},
+    "frame": "55000A0701EBA5000055000181B7440003FFFFFFFFFF00E0"
+  },
+  {
+    "name": "contact_open",
+    "eep": "D5-00-01",
+    "sender": "01:82:5D:AB",
+    "destination": "FF:FF:FF:FF",
+    "learn": false,
+    "values": {"CO": "open"},
+    "frame": "55000707017AD50801825DAB0003FFFFFFFFFF00BA"
+  },
+  {
+    "name": "contact_open_learn",
+    "eep": "D5-00-01",
+    "sender": "01:82:5D:AB",
+    "destination": "FF:FF:FF:FF",
+    "learn": true,
+    "values": {"CO": "open"},
+    "frame": "55000707017AD50001825DAB0003FFFFFFFFFF0006"
+  },
+  {
+    "name": "contact_closed",
+    "eep": "D5-00-01",
+    "sender": "01:82:5D:AB",
+    "destination": "FF:FF:FF:FF",
+    "learn": false,
+    "values": {"CO": "closed"},
+    "frame": "55000707017AD50901825DAB0003FFFFFFFFFF002E"
+  },
+  {
+    "name": "contact_closed_learn",
+    "eep": "D5-00-01",
+    "sender": "01:82:5D:AB",
+    "destination": "FF:FF:FF:FF",
+    "learn": true,
+    "values": {"CO": "closed"},
+    "frame": "55000707017AD50101825DAB0003FFFFFFFFFF0092"
+  },
+  {
+    "name": "press",
+    "eep": "F6-02-02",
+    "sender": "00:29:89:79",
+    "destination": "FF:FF:FF:FF",
+    "learn": false,
+    "values": {"SA": "No 2nd action", "EB": 1, "R1": "Button BI", "T21": true, "NU": true},
+    "frame": "55000707017AF650002989793003FFFFFFFFFF0061"
+  },
+  {
+    "name": "release",
+    "eep": "F6-02-02",
+    "sender": "00:29:89:79",
+    "destination": "FF:FF:FF:FF",
+    "learn": false,
+    "values": {"SA": "No 2nd action", "EB": "released", "T21": true, "NU": false},
+    "frame": "55000707017AF600002989792003FFFFFFFFFF00D2"
+  },
+  {
+    "name": "temperature_directed",
+    "eep": "A5-02-05",
+    "sender": "01:81:B7:44",
+    "destination": "DE:AD:BE:EF",
+    "learn": false,
+    "values": {"TMP": 26.666666666666668},
+    "frame": "55000A0701EBA5000055080181B7440003DEADBEEFFF005F"
+  },
+  {
+    "name": "contact_directed",
+    "eep": "D5-00-01",
+    "sender": "01:82:5D:AB",
+    "destination": "DE:AD:BE:EF",
+    "learn": false,
+    "values": {"CO": "open"},
+    "frame": "55000707017AD50801825DAB0003DEADBEEFFF00B9"
+  },
+  {
+    "name": "actuator_on",
+    "eep": "D2-01-01",
+    "sender": "DE:AD:BE:EF",
+    "destination": "FF:FF:FF:FF",
+    "learn": false,
+    "command": 1,
+    "values": {"DV": 0, "IO": 30, "OV": 100},
+    "frame": "550009070156D2011E64DEADBEEF0003FFFFFFFFFF005A"
+  }
+]
