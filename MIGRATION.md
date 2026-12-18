@@ -13,6 +13,8 @@ Typed radio telegrams, equipment profiles and transports remain planned.
 Use `migration/golang` as the integration branch. Start each branch below from
 it and open a pull request back to it. Keep `master` stable until the maintainer
 approves the final switch. Keep existing consumers pinned during the migration.
+Follow the [independent review procedure](AGENTS.md#independent-review-before-every-pull-request)
+before opening every PR, including drafts, and before pushing follow-up changes.
 
 | Phase | Branch | Completion criteria | Status |
 | --- | --- | --- | --- |
@@ -99,9 +101,20 @@ Choose an entry point according to who owns the input buffer.
 
 Both entry points skip noise before sync. On `esp3.ErrHeaderCRC`, neither
 trusts the advertised length. They resume scanning just after the false sync.
-On `esp3.ErrDataCRC`, they discard the frame using the validated length.
+Two zero lengths return `esp3.ErrEmptyPacket` during encoding and decoding.
+This intentionally tightens Python's permissive behavior to match the
+[ESP3 reference sender and receiver](https://www.enocean.com/wp-content/uploads/Knowledge-Base/EnOceanSerialProtocol3-1.pdf#page=114).
+Optional-only frames and unknown packet types remain supported.
+
+On `esp3.ErrDataCRC`, both parsers retain a mismatching `0x55` checksum byte
+as a possible next sync. A correct checksum of `0x55` is consumed normally.
 Retry with the remainder from `Parse` or call `Decode` again on the same decoder.
-Unknown packet types pass through as raw bytes.
+A false sync can produce another header error before the next valid packet.
+
+The decoder retains partial frames across temporary read errors. Retry on
+the same stream to finish the frame. Repeated reads returning zero bytes and
+no error eventually yield `io.ErrNoProgress`. The transport must configure
+deadlines for blocking reads and use a new decoder when reconnecting.
 
 Run the following checks from the module root. The race detector requires a
 supported host with cgo enabled.

@@ -23,6 +23,7 @@ const (
 	TypeRemoteManCommand PacketType = 0x07
 	TypeRadioMessage     PacketType = 0x09
 	TypeRadioERP2        PacketType = 0x0A
+	TypeCommandAccepted  PacketType = 0x0C
 	TypeRadio802154      PacketType = 0x10 // IEEE 802.15.4 radio
 	TypeCommand24        PacketType = 0x11 // 2.4 GHz command
 )
@@ -38,6 +39,8 @@ var (
 	ErrHeaderCRC = errors.New("esp3: header CRC mismatch")
 	// ErrDataCRC indicates a checksum failure over data and optional data.
 	ErrDataCRC = errors.New("esp3: data CRC mismatch")
+	// ErrEmptyPacket indicates that both payload lengths are zero.
+	ErrEmptyPacket = errors.New("esp3: data and optional data are both empty")
 	// ErrPacketTooLarge indicates that a length does not fit its wire field.
 	ErrPacketTooLarge = errors.New("esp3: data exceeds 65535 bytes or optional data exceeds 255 bytes")
 )
@@ -51,6 +54,9 @@ type Packet struct {
 
 // MarshalBinary builds a complete frame in a new buffer.
 func (p Packet) MarshalBinary() ([]byte, error) {
+	if len(p.Data) == 0 && len(p.Optional) == 0 {
+		return nil, ErrEmptyPacket
+	}
 	if len(p.Data) > 0xffff || len(p.Optional) > 0xff {
 		return nil, ErrPacketTooLarge
 	}
@@ -69,9 +75,9 @@ func (p Packet) MarshalBinary() ([]byte, error) {
 
 // Parse skips noise and reads one frame. Packet fields and rest refer to buf.
 // It returns io.EOF when there is no sync byte, or io.ErrUnexpectedEOF with
-// the partial frame in rest if more bytes are needed. After ErrHeaderCRC,
-// rest starts at the next available sync byte. After ErrDataCRC the entire
-// frame is discarded. In either case callers can resume parsing rest.
+// the partial frame in rest if more bytes are needed. After ErrHeaderCRC or
+// ErrEmptyPacket, rest starts at the next candidate sync. On ErrDataCRC a
+// mismatching 0x55 is retained as a possible sync. Resume parsing rest.
 func Parse(buf []byte) (packet Packet, rest []byte, err error) {
 	buf = skipNoise(buf)
 	if len(buf) == 0 {
@@ -82,14 +88,27 @@ func Parse(buf []byte) (packet Packet, rest []byte, err error) {
 	}
 	h, err := parseHeader(buf[1 : 1+headerSize])
 	if err != nil {
-		return Packet{}, skipNoise(buf[1:]), err
+		return Packet{}, skipNoise(buf[headerRecoveryOffset(err):]), err
 	}
 	body := buf[1+headerSize:]
 	if len(body) < h.bodyLen {
 		return Packet{}, buf, io.ErrUnexpectedEOF
 	}
 	packet, err = h.packet(body[:h.bodyLen])
+	if err == ErrDataCRC && body[h.bodyLen-1] == syncByte {
+		return Packet{}, body[h.bodyLen-1:], err
+	}
 	return packet, body[h.bodyLen:], err
+}
+
+// headerRecoveryOffset counts from the original sync. For an empty but
+// CRC-valid header, skip the validated type and lengths. Only its CRC can
+// double as the next sync (ESP3 §3.4.2). A bad CRC leaves all candidates open.
+func headerRecoveryOffset(err error) int {
+	if err == ErrEmptyPacket {
+		return headerSize // sync + four header bytes, leaving the CRC
+	}
+	return 1
 }
 
 func skipNoise(buf []byte) []byte {
@@ -112,6 +131,9 @@ func parseHeader(b []byte) (header, error) {
 		return header{}, ErrHeaderCRC
 	}
 	n := int(binary.BigEndian.Uint16(b[:2]))
+	if n == 0 && b[2] == 0 {
+		return header{}, ErrEmptyPacket
+	}
 	return header{typ: PacketType(b[3]), dataLen: n, bodyLen: n + int(b[2]) + 1}, nil
 }
 

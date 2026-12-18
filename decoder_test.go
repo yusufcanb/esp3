@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"testing"
 	"testing/iotest"
 
@@ -90,6 +91,11 @@ func TestDecoderRecovery(t *testing.T) {
 		{"false sync before header", "55", esp3.ErrHeaderCRC},
 		{"corrupt length", "55ffffff0100", esp3.ErrHeaderCRC},
 		{"bad data with sync", "5500010005705500", esp3.ErrDataCRC},
+		{"missing checksum", "55000100057008", esp3.ErrDataCRC},
+		{"empty header", "55000000051b", esp3.ErrEmptyPacket},
+		{"empty frame", "55000000051b00", esp3.ErrEmptyPacket},
+		{"empty header CRC doubles as sync", "55000000c5", esp3.ErrEmptyPacket},
+		{"check CRC before empty lengths", "55000000051c", esp3.ErrHeaderCRC},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			input := append(unhex(t, tc.prefix), good...)
@@ -106,6 +112,27 @@ func TestDecoderRecovery(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestEmptyFrameWithSyncInType(t *testing.T) {
+	// The empty frame has a valid header CRC. Starting at the type byte
+	// instead would form another valid header declaring 44,032 data bytes.
+	next := esp3.Packet{Type: 0x7f, Data: make([]byte, 90)}
+	wire := marshal(t, next)
+	input := append(unhex(t, "5500000055ac00"), wire...)
+	_, rest, err := esp3.Parse(input)
+	if err != esp3.ErrEmptyPacket || !bytes.Equal(rest, wire) {
+		t.Errorf("Parse: %v, %d bytes remaining, want %d", err, len(rest), len(wire))
+	}
+	d := esp3.NewDecoder(bytes.NewReader(input))
+	if _, err := d.Decode(); err != esp3.ErrEmptyPacket {
+		t.Fatalf("expected empty packet error, got %v", err)
+	}
+	got, err := d.Decode()
+	if err != nil {
+		t.Fatal(err)
+	}
+	checkPacket(t, got, next)
 }
 
 func TestDecoderReadErrors(t *testing.T) {
@@ -153,4 +180,88 @@ func ExampleDecoder_Decode() {
 	}
 	fmt.Printf("type %02X, data %X\n", packet.Type, packet.Data)
 	// Output: type 05, data 08
+}
+
+func TestSyncAsChecksum(t *testing.T) {
+	event := unhex(t, "5500010004770107")
+	for _, tc := range []struct {
+		name, frame string
+		want        error
+	}{
+		{"valid checksum", "550001007f11c555", nil},
+		{"corrupt checksum resembles sync", "5500010005700855", esp3.ErrDataCRC},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			first := unhex(t, tc.frame)
+			wire := append(first, event...)
+			d := esp3.NewDecoder(iotest.OneByteReader(bytes.NewReader(wire)))
+			p, rest, err := esp3.Parse(wire)
+			got, streamErr := d.Decode()
+			if err != tc.want || streamErr != tc.want {
+				t.Fatalf("Parse: %v, Decode: %v, want %v", err, streamErr, tc.want)
+			}
+			checkPacket(t, got, p)
+			if tc.want == nil {
+				if !bytes.Equal(marshal(t, p), first) {
+					t.Fatal("valid checksum not consumed")
+				}
+			} else {
+				// The bad checksum is a candidate sync, followed by a real sync.
+				_, rest, err = esp3.Parse(rest)
+				_, streamErr = d.Decode()
+				if err != esp3.ErrHeaderCRC || streamErr != esp3.ErrHeaderCRC {
+					t.Fatalf("false sync: Parse: %v, Decode: %v", err, streamErr)
+				}
+			}
+			if !bytes.Equal(rest, event) {
+				t.Fatalf("remaining %x, want %x", rest, event)
+			}
+			got, err = d.Decode()
+			if err != nil || !bytes.Equal(marshal(t, got), event) {
+				t.Fatalf("event: %+v, %v", got, err)
+			}
+		})
+	}
+}
+
+// interruptReader models a deadline or a device that repeatedly returns no data.
+type interruptReader struct {
+	emptyReads int
+	next       io.Reader
+}
+
+func (r *interruptReader) Read(b []byte) (int, error) {
+	if r.emptyReads > 0 {
+		r.emptyReads--
+		return 0, nil
+	}
+	if r.emptyReads == 0 {
+		r.emptyReads--
+		return 0, os.ErrDeadlineExceeded
+	}
+	return r.next.Read(b)
+}
+
+func TestDecoderResumeAfterDeadline(t *testing.T) {
+	frame := unhex(t, "5500050102DB00FF9E55000A79")
+	for i := 0; i < len(frame); i++ {
+		r := io.MultiReader(bytes.NewReader(frame[:i]), &interruptReader{next: bytes.NewReader(frame[i:])})
+		d := esp3.NewDecoder(r)
+		if _, err := d.Decode(); err != os.ErrDeadlineExceeded {
+			t.Fatalf("split %d: %v", i, err)
+		}
+		got, err := d.Decode()
+		if err != nil || !bytes.Equal(marshal(t, got), frame) {
+			t.Fatalf("split %d: %+v, %v", i, got, err)
+		}
+	}
+}
+
+func TestDecoderNoProgress(t *testing.T) {
+	// Supply a valid header and stall during the body. A finite fallback
+	// deadline keeps this test from hanging if the retry bound regresses.
+	r := io.MultiReader(bytes.NewReader(unhex(t, "550001000570")), &interruptReader{emptyReads: 10000})
+	if _, err := esp3.NewDecoder(r).Decode(); err != io.ErrNoProgress {
+		t.Fatalf("stalled body: got %v", err)
+	}
 }

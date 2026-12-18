@@ -88,8 +88,12 @@ func TestReferenceFrames(t *testing.T) {
 }
 
 func TestLengthLimits(t *testing.T) {
+	empty := esp3.Packet{Type: esp3.TypeCommonCommand}
+	if frame, err := empty.MarshalBinary(); err != esp3.ErrEmptyPacket || frame != nil {
+		t.Fatalf("empty frame: got %x, %v", frame, err)
+	}
 	for _, p := range []esp3.Packet{
-		{},
+		{Type: esp3.TypeCommandAccepted, Data: []byte{0, 1}},
 		{Type: esp3.TypeResponse, Optional: []byte{0x55}},
 		{Type: 0xfe, Data: bytes.Repeat([]byte{0x55}, 65535), Optional: bytes.Repeat([]byte{0xab}, 255)},
 	} {
