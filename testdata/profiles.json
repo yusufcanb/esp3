@@ -1,0 +1,637 @@
+[
+  {
+    "eep": "F6-01-01",
+    "frame": "55000707017AF610010203043101FFFFFFFF3C0053",
+    "fields": [
+      {"shortcut": "PB", "raw": 1, "value": "Pressed", "unit": "", "description": "Status of the push button"}
+    ]
+  },
+  {
+    "eep": "F6-02-01",
+    "frame": "55000707017AF677010203043101FFFFFFFF3C00B3",
+    "fields": [
+      {"shortcut": "R1", "raw": 3, "value": "Button BO", "unit": "", "description": "Rocker 1st action"},
+      {"shortcut": "EB", "raw": 1, "value": "pressed", "unit": "", "description": "Energy bow"},
+      {"shortcut": "R2", "raw": 3, "value": "Button BO", "unit": "", "description": "Rocker 2nd action"},
+      {"shortcut": "SA", "raw": 1, "value": "2nd action valid", "unit": "", "description": "2nd action"},
+      {"shortcut": "T21", "raw": 1, "value": true, "unit": "", "description": "T21"},
+      {"shortcut": "NU", "raw": 1, "value": true, "unit": "", "description": "NU"}
+    ]
+  },
+  {
+    "eep": "F6-02-02",
+    "frame": "55000707017AF650002989793001FFFFFFFF37009D",
+    "fields": [
+      {"shortcut": "R1", "raw": 2, "value": "Button BI", "unit": "", "description": "Rocker 1st action"},
+      {"shortcut": "EB", "raw": 1, "value": "pressed", "unit": "", "description": "Energy bow"},
+      {"shortcut": "R2", "raw": 0, "value": "Button AI", "unit": "", "description": "Rocker 2nd action"},
+      {"shortcut": "SA", "raw": 0, "value": "No 2nd action", "unit": "", "description": "2nd action"},
+      {"shortcut": "T21", "raw": 1, "value": true, "unit": "", "description": "T21"},
+      {"shortcut": "NU", "raw": 1, "value": true, "unit": "", "description": "NU"}
+    ]
+  },
+  {
+    "eep": "F6-05-01",
+    "frame": "55000707017AF612010203043101FFFFFFFF3C007C",
+    "fields": [
+      {"shortcut": "WAS", "raw": 18, "value": "not specified", "unit": "", "description": "Water Sensor"},
+      {"shortcut": "T21", "raw": 1, "value": true, "unit": "", "description": "T21"},
+      {"shortcut": "NU", "raw": 1, "value": true, "unit": "", "description": "NU"}
+    ]
+  },
+  {
+    "eep": "F6-05-02",
+    "frame": "55000707017AF630010203043101FFFFFFFF3C00AD",
+    "fields": [
+      {"shortcut": "SMO", "raw": 48, "value": "Energy LOW", "unit": "", "description": "Status of detection and battery"}
+    ]
+  },
+  {
+    "eep": "F6-10-00",
+    "frame": "55000707017AF630010203043101FFFFFFFF3C00AD",
+    "fields": [
+      {"shortcut": "WIN", "raw": 3, "value": "Moved from vertical to down", "unit": "", "description": "Window handle"},
+      {"shortcut": "T21", "raw": 1, "value": true, "unit": "", "description": "T21"},
+      {"shortcut": "NU", "raw": 1, "value": true, "unit": "", "description": "NU"}
+    ]
+  },
+  {
+    "eep": "D5-00-01",
+    "frame": "55000707017AD50901825DAB0001FFFFFFFF3600C7",
+    "fields": [
+      {"shortcut": "CO", "raw": 1, "value": "closed", "unit": "", "description": "Contact"}
+    ]
+  },
+  {
+    "eep": "A5-02-01",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": -26.666666666666664, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-02",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": -16.666666666666664, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-03",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": -6.666666666666666, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-04",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 3.333333333333334, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-05",
+    "frame": "55000A0701EBA5000055080181B7440001FFFFFFFF2D0075",
+    "fields": [
+      {"shortcut": "TMP", "raw": 85, "value": 26.666666666666668, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-06",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 23.333333333333336, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-07",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 33.333333333333336, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-08",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 43.333333333333336, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-09",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 53.333333333333336, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-0A",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 63.333333333333336, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-0B",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 73.33333333333333, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-10",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": -33.33333333333333, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-11",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": -23.333333333333332, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-12",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": -13.333333333333332, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-13",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": -3.333333333333332, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-14",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 6.666666666666668, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-15",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 16.666666666666668, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-16",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 26.666666666666668, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-17",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 36.66666666666667, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-18",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 46.66666666666667, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-19",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 56.66666666666667, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-1A",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 66.66666666666667, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-1B",
+    "frame": "55000A0701EBA50000AA08010203040001FFFFFFFF3C000B",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 76.66666666666667, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-20",
+    "frame": "55000A0701EBA50002AA08010203040001FFFFFFFF3C0066",
+    "fields": [
+      {"shortcut": "TMP", "raw": 682, "value": 7.066666666666666, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-02-30",
+    "frame": "55000A0701EBA50002AA08010203040001FFFFFFFF3C0066",
+    "fields": [
+      {"shortcut": "TMP", "raw": 682, "value": -5.900000000000006, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-04-01",
+    "frame": "55000A0701EBA50053530A010203040001FFFFFFFF3C007E",
+    "fields": [
+      {"shortcut": "HUM", "raw": 83, "value": 33.2, "unit": "%", "description": "Rel. Humidity (linear)"},
+      {"shortcut": "TMP", "raw": 83, "value": 13.280000000000001, "unit": "°C", "description": "Temperature (linear)"},
+      {"shortcut": "TSN", "raw": 1, "value": "available", "unit": "", "description": "Availability of the Temperature Sensor"}
+    ]
+  },
+  {
+    "eep": "A5-04-03",
+    "frame": "55000A0701EBA555015509010203040001FFFFFFFF3C00B0",
+    "fields": [
+      {"shortcut": "HUM", "raw": 85, "value": 33.333333333333336, "unit": "%", "description": "Rel. Humidity (linear)"},
+      {"shortcut": "TMP", "raw": 341, "value": 6.666666666666668, "unit": "°C", "description": "Temperature (linear)"},
+      {"shortcut": "TTP", "raw": 1, "value": "Event triggered", "unit": "", "description": "Telegram Type"}
+    ]
+  },
+  {
+    "eep": "A5-06-01",
+    "frame": "55000A0701EBA555555509010203040001FFFFFFFF3C0088",
+    "fields": [
+      {"shortcut": "SVC", "raw": 85, "value": 1.6999999999999997, "unit": "V", "description": "Supply voltage (linear)"},
+      {"shortcut": "ILL2", "raw": 85, "value": 10200.0, "unit": "lx", "description": "Illumination 2 (linear)"},
+      {"shortcut": "ILL1", "raw": 85, "value": 20400.0, "unit": "lx", "description": "Illumination 1 (linear)"},
+      {"shortcut": "RS", "raw": 1, "value": "Range acc. to DB_2 (ILL2)", "unit": "", "description": "Range select"}
+    ]
+  },
+  {
+    "eep": "A5-06-02",
+    "frame": "55000A0701EBA555555509010203040001FFFFFFFF3C0088",
+    "fields": [
+      {"shortcut": "SVC", "raw": 85, "value": 1.6999999999999997, "unit": "V", "description": "Supply voltage (linear)"},
+      {"shortcut": "ILL2", "raw": 85, "value": 170.0, "unit": "lx", "description": "Illumination 2 (linear)"},
+      {"shortcut": "ILL1", "raw": 85, "value": 340.0, "unit": "lx", "description": "Illumination 1 (linear)"},
+      {"shortcut": "RS", "raw": 1, "value": "Range acc. to DB_2 (ILL2)", "unit": "", "description": "Range select"}
+    ]
+  },
+  {
+    "eep": "A5-07-01",
+    "frame": "55000A0701EBA553008008010203040001FFFFFFFF3C00A9",
+    "fields": [
+      {"shortcut": "SVC", "raw": 83, "value": 1.6600000000000001, "unit": "V", "description": "Supply voltage (OPTIONAL)"},
+      {"shortcut": "PIR", "raw": 1, "value": "on", "unit": "", "description": "PIR Status"}
+    ]
+  },
+  {
+    "eep": "A5-08-01",
+    "frame": "55000A0701EBA55555550B010203040001FFFFFFFF3C00A7",
+    "fields": [
+      {"shortcut": "SVC", "raw": 85, "value": 1.6999999999999997, "unit": "V", "description": "Supply voltage (linear)"},
+      {"shortcut": "ILL", "raw": 85, "value": 170.0, "unit": "lx", "description": "Illumination (linear)"},
+      {"shortcut": "TMP", "raw": 85, "value": 17.0, "unit": "°C", "description": "Temperature (linear)"},
+      {"shortcut": "PIRS", "raw": 1, "value": "PIR off", "unit": "", "description": "PIR Status"},
+      {"shortcut": "OCC", "raw": 1, "value": "Button released", "unit": "", "description": "Occupancy Button"}
+    ]
+  },
+  {
+    "eep": "A5-09-04",
+    "frame": "55000A0701EBA542555508010203040001FFFFFFFF3C0032",
+    "fields": [
+      {"shortcut": "HUM", "raw": 66, "value": 33.0, "unit": "%", "description": "Rel. Humidity (linear)"},
+      {"shortcut": "Conc", "raw": 85, "value": 850.0, "unit": "ppm", "description": "Concentration (linear)"},
+      {"shortcut": "TMP", "raw": 85, "value": 17.0, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-09-05",
+    "frame": "55000A0701EBA55555FF08010203040001FFFFFFFF3C00C1",
+    "fields": [
+      {"shortcut": "Conc", "raw": 21845, "value": 21845.0, "unit": "ppb", "description": "VOC Concentration"},
+      {"shortcut": "VOC_ID", "raw": 255, "value": "ozone", "unit": "", "description": "VOC Identification"}
+    ]
+  },
+  {
+    "eep": "A5-09-09",
+    "frame": "55000A0701EBA500006608010203040001FFFFFFFF3C009D",
+    "fields": [
+      {"shortcut": "CO2", "raw": 102, "value": 800.0, "unit": "ppm", "description": "CO2 Measurement"}
+    ]
+  },
+  {
+    "eep": "A5-10-03",
+    "frame": "55000A0701EBA50055AA08010203040001FFFFFFFF3C0086",
+    "fields": [
+      {"shortcut": "SP", "raw": 85, "value": 85.0, "unit": "%", "description": "Set Point (linear)"},
+      {"shortcut": "TMP", "raw": 170, "value": 13.333333333333334, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-10-05",
+    "frame": "55000A0701EBA50055AA09010203040001FFFFFFFF3C0012",
+    "fields": [
+      {"shortcut": "SP", "raw": 85, "value": 85.0, "unit": "%", "description": "Set Point (linear)"},
+      {"shortcut": "TMP", "raw": 170, "value": 13.333333333333334, "unit": "°C", "description": "Temperature (linear)"},
+      {"shortcut": "OCC", "raw": 1, "value": "Button released", "unit": "", "description": "Occupancy Button"}
+    ]
+  },
+  {
+    "eep": "A5-10-06",
+    "frame": "55000A0701EBA50055AA09010203040001FFFFFFFF3C0012",
+    "fields": [
+      {"shortcut": "SP", "raw": 85, "value": 85.0, "unit": "%", "description": "Set Point (linear)"},
+      {"shortcut": "TMP", "raw": 170, "value": 13.333333333333334, "unit": "°C", "description": "Temperature (linear)"},
+      {"shortcut": "SLSW", "raw": 1, "value": "Position O / Day / On", "unit": "", "description": "Slide switch"}
+    ]
+  },
+  {
+    "eep": "A5-10-10",
+    "frame": "55000A0701EBA555535309010203040001FFFFFFFF3C006F",
+    "fields": [
+      {"shortcut": "SP", "raw": 85, "value": 85.0, "unit": "", "description": "Set Point (linear)"},
+      {"shortcut": "HUM", "raw": 83, "value": 33.2, "unit": "%", "description": "Rel. Humidity (linear)"},
+      {"shortcut": "TMP", "raw": 83, "value": 13.280000000000001, "unit": "°C", "description": "Temperature (linear)"},
+      {"shortcut": "OCC", "raw": 1, "value": "Button released", "unit": "", "description": "Occupancy Button"}
+    ]
+  },
+  {
+    "eep": "A5-10-12",
+    "frame": "55000A0701EBA555535308010203040001FFFFFFFF3C00FB",
+    "fields": [
+      {"shortcut": "SP", "raw": 85, "value": 85.0, "unit": "", "description": "Set Point (linear)"},
+      {"shortcut": "HUM", "raw": 83, "value": 33.2, "unit": "%", "description": "Rel. Humidity (linear)"},
+      {"shortcut": "TMP", "raw": 83, "value": 13.280000000000001, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-11-02",
+    "frame": "55000A0701EBA555FF55FF010203040001FFFFFFFF3C006F",
+    "fields": [
+      {"shortcut": "CVAR", "raw": 85, "value": 33.333333333333336, "unit": "%", "description": "Actual value of controller"},
+      {"shortcut": "FAN", "raw": 255, "value": "Not Available", "unit": "%", "description": "Actual value of fan"},
+      {"shortcut": "ASP", "raw": 85, "value": 17.06666666666667, "unit": "C", "description": "Actual Setpoint"},
+      {"shortcut": "ALR", "raw": 1, "value": "Alarm", "unit": "", "description": "Alarm"},
+      {"shortcut": "CTM", "raw": 3, "value": "Off", "unit": "", "description": "Controller mode"},
+      {"shortcut": "CTS", "raw": 1, "value": "Override", "unit": "", "description": "Controller state"},
+      {"shortcut": "ERH", "raw": 1, "value": "Energy hold-off / Dew point", "unit": "", "description": "Energy hold-off"},
+      {"shortcut": "RO", "raw": 3, "value": "Frost", "unit": "", "description": "Room occupancy"}
+    ]
+  },
+  {
+    "eep": "A5-11-03",
+    "frame": "55000A0701EBA5219EFFC8010203040001FFFFFFFF3C00CA",
+    "fields": [
+      {"shortcut": "BSP", "raw": 33, "value": 33.0, "unit": "%", "description": "Blind/shutter position"},
+      {"shortcut": "AS", "raw": 1, "value": "Negative sign", "unit": "", "description": "Angle sign"},
+      {"shortcut": "AN", "raw": 30, "value": 60.0, "unit": "degrees", "description": "Angle in 2 degrees steps"},
+      {"shortcut": "PVF", "raw": 1, "value": "Position value available", "unit": "", "description": "Position value flag"},
+      {"shortcut": "AVF", "raw": 1, "value": "Angle value available", "unit": "", "description": "Angle value flag"},
+      {"shortcut": "ES", "raw": 3, "value": "Not used", "unit": "", "description": "Error state"},
+      {"shortcut": "EP", "raw": 3, "value": "Blind fully closed", "unit": "", "description": "End position"},
+      {"shortcut": "ST", "raw": 3, "value": "Blind closes", "unit": "", "description": "Status"},
+      {"shortcut": "SM", "raw": 1, "value": "Service mode activated", "unit": "", "description": "Service mode"},
+      {"shortcut": "MOTP", "raw": 1, "value": "Inverse ode", "unit": "", "description": "Mode of the position"}
+    ]
+  },
+  {
+    "eep": "A5-13-01",
+    "command": 1,
+    "frame": "55000A0701EBA55555551E010203040001FFFFFFFF3C0012",
+    "fields": [
+      {"shortcut": "DWS", "raw": 85, "value": 333.0, "unit": "lx", "description": "Dawn sensor"},
+      {"shortcut": "TMP", "raw": 85, "value": 0.0, "unit": "°C", "description": "Outdoor Temp"},
+      {"shortcut": "WND", "raw": 85, "value": 23.333333333333336, "unit": "m/s", "description": "Wind speed"},
+      {"shortcut": "D/N", "raw": 1, "value": "night", "unit": "", "description": "Day / Night"},
+      {"shortcut": "RAN", "raw": 1, "value": "rain", "unit": "", "description": "Rain Indication"}
+    ]
+  },
+  {
+    "eep": "A5-13-01",
+    "command": 2,
+    "frame": "55000A0701EBA55555552C010203040001FFFFFFFF3C00BC",
+    "fields": [
+      {"shortcut": "SNW", "raw": 85, "value": 50.0, "unit": "klx", "description": "Sun - West"},
+      {"shortcut": "SNS", "raw": 85, "value": 50.0, "unit": "klx", "description": "Sun - South"},
+      {"shortcut": "SNE", "raw": 85, "value": 50.0, "unit": "klx", "description": "Sun - East"},
+      {"shortcut": "HEM", "raw": 1, "value": "South", "unit": "", "description": "Hemisphere"}
+    ]
+  },
+  {
+    "eep": "A5-13-01",
+    "command": 3,
+    "frame": "55000A0701EBA50B042139010203040001FFFFFFFF3C001E",
+    "fields": [
+      {"shortcut": "DY", "raw": 11, "value": 11.0, "unit": "", "description": "Day"},
+      {"shortcut": "MTH", "raw": 4, "value": 4.0, "unit": "", "description": "Month"},
+      {"shortcut": "YR", "raw": 33, "value": 2033.0, "unit": "", "description": "Year"},
+      {"shortcut": "SRC", "raw": 1, "value": "GPS or equivalent", "unit": "", "description": "Source"}
+    ]
+  },
+  {
+    "eep": "A5-13-01",
+    "command": 4,
+    "frame": "55000A0701EBA56713134F010203040001FFFFFFFF3C00ED",
+    "fields": [
+      {"shortcut": "WDY", "raw": 3, "value": "Wednesday", "unit": "", "description": "Weekday"},
+      {"shortcut": "HR", "raw": 7, "value": 7.0, "unit": "", "description": "Hour"},
+      {"shortcut": "MIN", "raw": 19, "value": 19.0, "unit": "", "description": "Minute"},
+      {"shortcut": "SEC", "raw": 19, "value": 19.0, "unit": "", "description": "Second"},
+      {"shortcut": "TMF", "raw": 1, "value": "12 Hours", "unit": "", "description": "Time Format"},
+      {"shortcut": "A/PM", "raw": 1, "value": "PM", "unit": "", "description": "AM/PM"},
+      {"shortcut": "SRC", "raw": 1, "value": "GPS or equivalent", "unit": "", "description": "Source"}
+    ]
+  },
+  {
+    "eep": "A5-13-01",
+    "command": 5,
+    "frame": "55000A0701EBA53C007758010203040001FFFFFFFF3C00FE",
+    "fields": [
+      {"shortcut": "ELV", "raw": 60, "value": -30.0, "unit": "°", "description": "Elevation"},
+      {"shortcut": "AZM", "raw": 119, "value": 119.0, "unit": "°", "description": "Azimut"}
+    ]
+  },
+  {
+    "eep": "A5-13-01",
+    "command": 6,
+    "frame": "55000A0701EBA555555568010203040001FFFFFFFF3C0019",
+    "fields": [
+      {"shortcut": "LAT(MSB)", "raw": 5, "value": 5.0, "unit": "", "description": "Latitude(MSB)"},
+      {"shortcut": "LOT(MSB)", "raw": 5, "value": 5.0, "unit": "", "description": "Longitude(MSB)"},
+      {"shortcut": "LAT(LSB)", "raw": 85, "value": 85.0, "unit": "", "description": "Latitude(LSB)"},
+      {"shortcut": "LOT(LSB)", "raw": 85, "value": 85.0, "unit": "", "description": "Longitude(LSB)"}
+    ]
+  },
+  {
+    "eep": "A5-14-01",
+    "frame": "55000A0701EBA553000008010203040001FFFFFFFF3C0070",
+    "fields": [
+      {"shortcut": "SVC", "raw": 83, "value": 1.6600000000000001, "unit": "V", "description": "Supply voltage / super cap. (linear); 251 - 255 reserved for error code"},
+      {"shortcut": "CT", "raw": 0, "value": "closed", "unit": "", "description": "Contact"}
+    ]
+  },
+  {
+    "eep": "A5-20-01",
+    "direction": 1,
+    "frame": "55000A0701EBA532208900DEADBEEF0003FFFFFFFFFF0043",
+    "fields": [
+      {"shortcut": "CV", "raw": 50, "value": 50.0, "unit": "%", "description": "Current Value"},
+      {"shortcut": "SO", "raw": 0, "value": "off", "unit": "", "description": "Service On"},
+      {"shortcut": "ENIE", "raw": 0, "value": "false", "unit": "", "description": "Energy input enabled"},
+      {"shortcut": "ES", "raw": 1, "value": "true", "unit": "", "description": "Energy storage sufficiently charged"},
+      {"shortcut": "BCAP", "raw": 0, "value": "false", "unit": "", "description": "Battery capacity; change battery next days"},
+      {"shortcut": "CCO", "raw": 0, "value": "false", "unit": "", "description": "Contact, cover open"},
+      {"shortcut": "FTS", "raw": 0, "value": "false", "unit": "", "description": "Failure Temperature sensor, out of range"},
+      {"shortcut": "DWO", "raw": 0, "value": "false", "unit": "", "description": "Detection, window open"},
+      {"shortcut": "ACO", "raw": 0, "value": "false", "unit": "", "description": "Actuator obstructed"},
+      {"shortcut": "TMP", "raw": 137, "value": 21.49019607843137, "unit": "°C", "description": "Temperature (linear)"}
+    ]
+  },
+  {
+    "eep": "A5-20-01",
+    "direction": 2,
+    "frame": "55000A0701EBA532208900DEADBEEF0003FFFFFFFFFF0043",
+    "fields": [
+      {"shortcut": "SP", "raw": 50, "value": 50.0, "unit": "%", "description": "Valve Position or Temperature Setpoint"},
+      {"shortcut": "TMP", "raw": 32, "value": 5.019607843137255, "unit": "°C", "description": "Temperature from RCU"},
+      {"shortcut": "RIN", "raw": 1, "value": "true", "unit": "", "description": "Run init sequence"},
+      {"shortcut": "LFS", "raw": 0, "value": "false", "unit": "", "description": "Lift set"},
+      {"shortcut": "VO", "raw": 0, "value": "false", "unit": "", "description": "Valve open / maintenance"},
+      {"shortcut": "VC", "raw": 0, "value": "false", "unit": "", "description": "Valve closed"},
+      {"shortcut": "SB", "raw": 1, "value": "true", "unit": "", "description": "Summer bit, Reduction of energy consumption"},
+      {"shortcut": "SPS", "raw": 0, "value": "Valve position", "unit": "", "description": "Set point selection"},
+      {"shortcut": "SPN", "raw": 0, "value": "false", "unit": "", "description": "Set point inverse"},
+      {"shortcut": "RCU", "raw": 1, "value": "service on", "unit": "", "description": "Select function"}
+    ]
+  },
+  {
+    "eep": "A5-12-01",
+    "frame": "55000A0701EBA55555555F010203040001FFFFFFFF3C007D",
+    "fields": [
+      {"shortcut": "MR", "raw": 5592405, "value": 5592405.0, "unit": "", "description": "current value in W or cumulative value in kWh"},
+      {"shortcut": "TI", "raw": 5, "value": 5.0, "unit": "", "description": "Tariff info"},
+      {"shortcut": "DT", "raw": 1, "value": "W", "unit": "", "description": "Current value or cumulative value"},
+      {"shortcut": "DIV", "raw": 3, "value": "x/1000", "unit": "", "description": "Divisor for value"}
+    ]
+  },
+  {
+    "eep": "A5-30-03",
+    "frame": "55000A0701EBA500AA1F08010203040001FFFFFFFF3C0039",
+    "fields": [
+      {"shortcut": "TMP", "raw": 170, "value": 13.333333333333334, "unit": "°C", "description": "Temperature (linear)"},
+      {"shortcut": "WA0", "raw": 1, "value": "High", "unit": "", "description": "Value of wake signal"},
+      {"shortcut": "DI3", "raw": 1, "value": "High", "unit": "", "description": "Digital Input 3"},
+      {"shortcut": "DI2", "raw": 1, "value": "High", "unit": "", "description": "Digital Input 2"},
+      {"shortcut": "DI1", "raw": 1, "value": "High", "unit": "", "description": "Digital Input 1"},
+      {"shortcut": "DI0", "raw": 1, "value": "High", "unit": "", "description": "Digital Input 0"}
+    ]
+  },
+  {
+    "eep": "A5-38-08",
+    "command": 1,
+    "frame": "55000A0701EBA50155550F010203040001FFFFFFFF3C0051",
+    "fields": [
+      {"shortcut": "COM", "raw": 1, "value": "Command ID 1", "unit": "", "description": "Command ID"},
+      {"shortcut": "TIM", "raw": 21845, "value": 2184.4999999999995, "unit": "s", "description": "Time in 1/10 seconds. 0 = no time specifed"},
+      {"shortcut": "LCK", "raw": 1, "value": "Lock", "unit": "", "description": "Lock for duration time if time >0, unlimited time of no time specified. Locking may be cleared with \"unlock\". During lock phase no other commands will be accepted or executed"},
+      {"shortcut": "DEL", "raw": 1, "value": "Delay", "unit": "", "description": "Delay or duration (if Time > 0); 0 = Duration (Execute switching command immediately and switch back after duration) 1 = Delay (Execute switching command after delay)"},
+      {"shortcut": "SW", "raw": 1, "value": "On", "unit": "", "description": "Switching command ON/OFF"}
+    ]
+  },
+  {
+    "eep": "A5-38-08",
+    "command": 2,
+    "frame": "55000A0701EBA50255550F010203040001FFFFFFFF3C0057",
+    "fields": [
+      {"shortcut": "COM", "raw": 2, "value": "Command ID 2", "unit": "", "description": "Command ID"},
+      {"shortcut": "EDIM", "raw": 85, "value": 85.0, "unit": "%", "description": "Dimming value (absolute [0...255] or relative [0...100])"},
+      {"shortcut": "RMP", "raw": 85, "value": 85.0, "unit": "s", "description": "Ramping time in seconds, 0 = no ramping, 1...255 = seconds to 100%"},
+      {"shortcut": "EDIMR", "raw": 1, "value": "Relative value", "unit": "", "description": "Dimming Range"},
+      {"shortcut": "STR", "raw": 1, "value": "Yes", "unit": "", "description": "Store final value"},
+      {"shortcut": "SW", "raw": 1, "value": "On", "unit": "", "description": "Switching command"}
+    ]
+  },
+  {
+    "eep": "D2-01-01",
+    "command": 4,
+    "frame": "550009070156D20400640194E3B90001FFFFFFFF4000E4",
+    "fields": [
+      {"shortcut": "PF", "raw": 0, "value": "Power Failure Detection disabled/not supported", "unit": "", "description": "Power Failure"},
+      {"shortcut": "PFD", "raw": 0, "value": "Power Failure Detection not detected/not supported/disabled", "unit": "", "description": "Power Failure Detection"},
+      {"shortcut": "CMD", "raw": 4, "value": "Command ID 4", "unit": "", "description": "Command indentifier"},
+      {"shortcut": "OC", "raw": 0, "value": "Over current switch off: ready / not supported", "unit": "", "description": "Over current switch off"},
+      {"shortcut": "EL", "raw": 0, "value": "Error level 0: hardware OK", "unit": "", "description": "Error level"},
+      {"shortcut": "IO", "raw": 0, "value": "Output channel 0 (to load)", "unit": "", "description": "I/O channel"},
+      {"shortcut": "LC", "raw": 0, "value": "Local control disabled / not supported", "unit": "", "description": "Local control"},
+      {"shortcut": "OV", "raw": 100, "value": "Output value 100% or ON", "unit": "", "description": "Output value"}
+    ]
+  },
+  {
+    "eep": "D2-01-01",
+    "command": 1,
+    "frame": "550009070156D2011E64DEADBEEF0003FFFFFFFFFF005A",
+    "fields": [
+      {"shortcut": "CMD", "raw": 1, "value": "Command ID 1", "unit": "", "description": "Command indentifier"},
+      {"shortcut": "DV", "raw": 0, "value": "Switch to new output value", "unit": "", "description": "Dim value"},
+      {"shortcut": "IO", "raw": 30, "value": "All output channels supported by the device", "unit": "", "description": "I/O channel"},
+      {"shortcut": "OV", "raw": 100, "value": "Output value 100% or ON", "unit": "", "description": "Output value"}
+    ]
+  },
+  {
+    "eep": "D2-05-00",
+    "command": 1,
+    "frame": "55000A0701EBD232323701010203040001FFFFFFFF3C00EB",
+    "fields": [
+      {"shortcut": "POS", "raw": 50, "value": "Output position 50%", "unit": "", "description": "Vertical position"},
+      {"shortcut": "ANG", "raw": 50, "value": "Output angle 50%", "unit": "", "description": "Rotation angle"},
+      {"shortcut": "REPO", "raw": 3, "value": "Reserved", "unit": "", "description": "Repositioning"},
+      {"shortcut": "LOCK", "raw": 7, "value": "Deblockage", "unit": "", "description": "Locking modes"},
+      {"shortcut": "CHN", "raw": 0, "value": "Channel 1", "unit": "", "description": "Channel"},
+      {"shortcut": "CMD", "raw": 1, "value": "Command ID 1", "unit": "", "description": "Command Id"}
+    ]
+  },
+  {
+    "eep": "D2-05-00",
+    "command": 2,
+    "frame": "55000707017AD202010203040001FFFFFFFF3C0020",
+    "fields": [
+      {"shortcut": "CHN", "raw": 0, "value": "Channel 1", "unit": "", "description": "Channel"},
+      {"shortcut": "CMD", "raw": 2, "value": "Command ID 2", "unit": "", "description": "Command Id"}
+    ]
+  },
+  {
+    "eep": "D2-05-00",
+    "command": 3,
+    "frame": "55000707017AD203010203040001FFFFFFFF3C00B4",
+    "fields": [
+      {"shortcut": "CHN", "raw": 0, "value": "Channel 1", "unit": "", "description": "Channel"},
+      {"shortcut": "CMD", "raw": 3, "value": "Command ID 3", "unit": "", "description": "Command Id"}
+    ]
+  },
+  {
+    "eep": "D2-05-00",
+    "command": 4,
+    "frame": "55000A0701EBD232323704010203040001FFFFFFFF3C0021",
+    "fields": [
+      {"shortcut": "POS", "raw": 50, "value": "Output position 50%", "unit": "", "description": "Vertical position"},
+      {"shortcut": "ANG", "raw": 50, "value": "Output angle 50%", "unit": "", "description": "Rotation angle"},
+      {"shortcut": "REPO", "raw": 3, "value": "Reserved", "unit": "", "description": "Repositioning"},
+      {"shortcut": "LOCK", "raw": 7, "value": "Deblockage", "unit": "", "description": "Locking modes"},
+      {"shortcut": "CHN", "raw": 0, "value": "Channel 1", "unit": "", "description": "Channel"},
+      {"shortcut": "CMD", "raw": 4, "value": "Command ID 4", "unit": "", "description": "Command Id"}
+    ]
+  },
+  {
+    "eep": "D2-14-41",
+    "frame": "55000F07012BD299D8E22E0C4CC85790010203040001FFFFFFFF3C00EC",
+    "fields": [
+      {"shortcut": "TMP", "raw": 615, "value": 21.5, "unit": "°C", "description": "Temperature 10"},
+      {"shortcut": "HUM", "raw": 99, "value": 49.5, "unit": "%", "description": "Rel. Humidity linear)"},
+      {"shortcut": "ILL", "raw": 70000, "value": 70000.0, "unit": "lx", "description": "Illumination linear)"},
+      {"shortcut": "ACC", "raw": 1, "value": "Threshold 1 exceeded", "unit": "", "description": "Acceleration Status"},
+      {"shortcut": "ACX", "raw": 550, "value": 0.25, "unit": "g", "description": "Absolute Acceleration on X axis"},
+      {"shortcut": "ACY", "raw": 400, "value": -0.5, "unit": "g", "description": "Absolute Acceleration on Y axis"},
+      {"shortcut": "ACZ", "raw": 700, "value": 1.0, "unit": "g", "description": "Absolute Acceleration on Z axis"},
+      {"shortcut": "CO", "raw": 1, "value": "Closed", "unit": "", "description": "Contact"}
+    ]
+  }
+]

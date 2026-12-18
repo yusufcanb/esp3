@@ -1,0 +1,253 @@
+[
+  {
+    "name": "vld",
+    "frame": "55000F07012BD2DDDDDDDDDDDDDDDDDD008035C40003FFFFFFFF4D0036",
+    "type": 1,
+    "data": "D2DDDDDDDDDDDDDDDDDD008035C400",
+    "optional": "03FFFFFFFF4D00",
+    "radio": {
+      "rorg": 210,
+      "sender": "00:80:35:C4",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -77,
+      "status": 0,
+      "repeaters": 0,
+      "learn": true,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "sleep",
+    "frame": "5500050005DB010000000A54",
+    "type": 5,
+    "data": "010000000A",
+    "optional": ""
+  },
+  {
+    "name": "reset",
+    "frame": "550001000570020E",
+    "type": 5,
+    "data": "02",
+    "optional": ""
+  },
+  {
+    "name": "read_base_id",
+    "frame": "5500010005700838",
+    "type": 5,
+    "data": "08",
+    "optional": ""
+  },
+  {
+    "name": "base_id",
+    "frame": "5500050002CE00FF800000DA",
+    "type": 2,
+    "data": "00FF800000",
+    "optional": "",
+    "response": {"code": 0, "data": "FF800000"}
+  },
+  {
+    "name": "remote_management",
+    "frame": "55001900078D121207FFFFFFFFFF00000102030405060708090A0B0C0D0E0FDA",
+    "type": 7,
+    "data": "121207FFFFFFFFFF00000102030405060708090A0B0C0D0E0F",
+    "optional": ""
+  },
+  {
+    "name": "query_id",
+    "frame": "55000C0007EF000407FFFFFFFFFF0000000065",
+    "type": 7,
+    "data": "000407FFFFFFFFFF00000000",
+    "optional": ""
+  },
+  {
+    "name": "sync_in_response",
+    "frame": "5500050102DB00FF9E55000A79",
+    "type": 2,
+    "data": "00FF9E5500",
+    "optional": "0A",
+    "response": {"code": 0, "data": "FF9E5500"}
+  },
+  {
+    "name": "event",
+    "frame": "5500010004770107",
+    "type": 4,
+    "data": "01",
+    "optional": "",
+    "event": {"code": 1, "data": ""}
+  },
+  {
+    "name": "temperature",
+    "frame": "55000A0701EBA5000055080181B7440001FFFFFFFF2D0075",
+    "type": 1,
+    "data": "A5000055080181B74400",
+    "optional": "01FFFFFFFF2D00",
+    "radio": {
+      "rorg": 165,
+      "sender": "01:81:B7:44",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -45,
+      "status": 0,
+      "repeaters": 0,
+      "learn": false,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "open",
+    "frame": "55000707017AD50801825DAB0001FFFFFFFF360053",
+    "type": 1,
+    "data": "D50801825DAB00",
+    "optional": "01FFFFFFFF3600",
+    "radio": {
+      "rorg": 213,
+      "sender": "01:82:5D:AB",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -54,
+      "status": 0,
+      "repeaters": 0,
+      "learn": false,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "closed",
+    "frame": "55000707017AD50901825DAB0001FFFFFFFF3600C7",
+    "type": 1,
+    "data": "D50901825DAB00",
+    "optional": "01FFFFFFFF3600",
+    "radio": {
+      "rorg": 213,
+      "sender": "01:82:5D:AB",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -54,
+      "status": 0,
+      "repeaters": 0,
+      "learn": false,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "pressed",
+    "frame": "55000707017AF650002989793001FFFFFFFF37009D",
+    "type": 1,
+    "data": "F6500029897930",
+    "optional": "01FFFFFFFF3700",
+    "radio": {
+      "rorg": 246,
+      "sender": "00:29:89:79",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -55,
+      "status": 48,
+      "repeaters": 0,
+      "learn": true,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "released",
+    "frame": "55000707017AF600002989792002FFFFFFFF4A0003",
+    "type": 1,
+    "data": "F6000029897920",
+    "optional": "02FFFFFFFF4A00",
+    "radio": {
+      "rorg": 246,
+      "sender": "00:29:89:79",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -74,
+      "status": 32,
+      "repeaters": 0,
+      "learn": true,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "4bs_teach_in",
+    "frame": "55000A0701EBA508284680018A7B300001FFFFFFFF490026",
+    "type": 1,
+    "data": "A508284680018A7B3000",
+    "optional": "01FFFFFFFF4900",
+    "radio": {
+      "rorg": 165,
+      "sender": "01:8A:7B:30",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -73,
+      "status": 0,
+      "repeaters": 0,
+      "learn": true,
+      "contains_eep": true,
+      "func": 2,
+      "type": 5,
+      "manufacturer": 70
+    }
+  },
+  {
+    "name": "actuator_on",
+    "frame": "550009070156D20400640194E3B90001FFFFFFFF4000E4",
+    "type": 1,
+    "data": "D20400640194E3B900",
+    "optional": "01FFFFFFFF4000",
+    "radio": {
+      "rorg": 210,
+      "sender": "01:94:E3:B9",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -64,
+      "status": 0,
+      "repeaters": 0,
+      "learn": true,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "actuator_off",
+    "frame": "550009070156D20400000194E3B90001FFFFFFFF4000BF",
+    "type": 1,
+    "data": "D20400000194E3B900",
+    "optional": "01FFFFFFFF4000",
+    "radio": {
+      "rorg": 210,
+      "sender": "01:94:E3:B9",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -64,
+      "status": 0,
+      "repeaters": 0,
+      "learn": true,
+      "contains_eep": false
+    }
+  },
+  {
+    "name": "ute_query",
+    "frame": "55000D0701FDD4A0FF3E000101D20194E3B90001FFFFFFFF4000AB",
+    "type": 1,
+    "data": "D4A0FF3E000101D20194E3B900",
+    "optional": "01FFFFFFFF4000",
+    "radio": {
+      "rorg": 212,
+      "sender": "01:94:E3:B9",
+      "destination": "FF:FF:FF:FF",
+      "dbm": -64,
+      "status": 0,
+      "repeaters": 0,
+      "learn": true,
+      "contains_eep": true,
+      "func": 1,
+      "type": 1,
+      "manufacturer": 62
+    },
+    "ute": {
+      "bidirectional": true,
+      "response_expected": true,
+      "request_type": 2,
+      "channel": 255,
+      "eep_rorg": 210,
+      "sender": "DE:AD:BE:EF",
+      "reply": "55000D0701FDD491FF3E000101D2DEADBEEF00030194E3B9FF009F"
+    }
+  },
+  {
+    "name": "opaque_256_bytes",
+    "frame": "550100017F79000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFFA51E",
+    "type": 127,
+    "data": "000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFF",
+    "optional": "A5"
+  }
+]

@@ -747,7 +747,7 @@
       </profile>
       <profile description="Gas Sensor" type="0x09">
         <data>
-          <value shortcut="CO2", description="CO2 Measurement" offset="16" size="8" unit="ppm">
+          <value shortcut="CO2" description="CO2 Measurement" offset="16" size="8" unit="ppm">
             <range>
               <min>0</min>
               <max>255</max>
@@ -1234,7 +1234,7 @@
           </value>
         </data>
         <data command="6" bits="15">
-          <value description="Latitude(MSB)" Shortcut="LAT(MSB)" offset="0" size="4" unit="">
+          <value description="Latitude(MSB)" shortcut="LAT(MSB)" offset="0" size="4" unit="">
             <range>
               <min>0</min>
               <max>15</max>
