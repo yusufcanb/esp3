@@ -1,3 +1,5 @@
+> **Go migration**  Read the [Go guide](GO.md) for runnable examples and the [migration plan](MIGRATION.md) for project status. The Python instructions follow below.
+
 # Python EnOcean #
 
 [![Build Status](https://travis-ci.org/kipe/enocean.svg?branch=master)](https://travis-ci.org/kipe/enocean)
