@@ -4,9 +4,9 @@ The goal is an independent Go module at `github.com/yusufcanb/esp3`. Consumers
 should be able to read and write EnOcean telegrams without a Python runtime.
 The Python package stays available during the port.
 
-**Current step — Phase 2.** [Go framing](https://github.com/yusufcanb/esp3/pull/2)
-has merged. Radio telegrams, controller responses and events are ready for
-review on `migration/radio`. Equipment profiles and transports remain planned.
+**Current step — Phase 3.** [Go radio telegrams](https://github.com/yusufcanb/esp3/pull/3)
+have merged. Equipment profiles are ready for review on `migration/eep`.
+Communication with serial and TCP devices follows in Phase 4.
 
 ## Branches and milestones
 
@@ -20,8 +20,8 @@ before opening every PR, including drafts, and before pushing follow-up changes.
 | --- | --- | --- | --- |
 | 0. Reference behavior | `migration/baseline` | Python tests pass, reference frames and catalog are verified, framing API agreed | Merged in #1 |
 | 1. Framing | `migration/protocol` | Module builds. CRC-8, framing, stream recovery and round trips pass packet and stream vectors. Fuzz truncated and malformed inputs. | Merged in #2 |
-| 2. Telegrams | `migration/radio` | ERP1, RPS, 1BS, 4BS, VLD, sender and destination IDs, status, teach-in, UTE replies, response and event metadata match the reference. | Ready for review |
-| 3. Equipment profiles | `migration/eep` | Load all 57 profiles. Decode all 68 layouts and reproduce outbound frames, including command and direction selection. | Planned |
+| 2. Telegrams | `migration/radio` | ERP1, RPS, 1BS, 4BS, VLD, sender and destination IDs, status, teach-in, UTE replies, response and event metadata match the reference. | Merged in #3 |
+| 3. Equipment profiles | `migration/eep` | Load all 57 profiles. Decode all 68 layouts and reproduce outbound frames, including command and direction selection. | Ready for review |
 | 4. Communication | `migration/transport` | Serial and TCP support concurrent send and receive, cancellation, base ID and version requests, and teach-in handling. Test with simulated peers. | Planned |
 | 5. Verification | `migration/testing` | Run compatibility, race, fuzz and benchmark checks. Record Linux ARM64 build results and a real serial device smoke test separately. | Planned |
 | 5. Automation | `migration/ci` | Run Go checks on migration PRs and retain Python checks during the transition. | Planned |
@@ -184,18 +184,17 @@ invalid as a sender. UTE command validation happens in `Radio.UTE()`.
 Run `go test -run='^$' -fuzz='^FuzzTelegram$' -fuzztime=15s` in addition to the
 framing checks above. Physical device verification is still pending.
 
-## Proposed API for later phases
+## Equipment profiles (Phase 3)
 
-Use three packages. Dependencies point from `eep` and `transport` into `esp3`.
-The core stays independent of the profile catalog and serial driver.
+Import `github.com/yusufcanb/esp3/eep` to use the 57 equipment profiles.
+The [catalog package](enocean/protocol/catalog.go) embeds the same
+[EEP.xml](enocean/protocol/EEP.xml) used by Python. The first lookup parses
+it once. Profiles can be shared across goroutines. Code that only imports
+`esp3` stays independent of the catalog.
 
-| Package | Proposed surface | Python behavior covered |
-| --- | --- | --- |
-| `eep` | `ParseProfile("D2-14-41")`, `Profile.Decode(radio)`, `Profile.Encode(...)` | Profile selection by RORG, function, type, direction and command. Return ordered readings with shortcut, raw value, value, description and unit. |
-| `transport` | `OpenSerial(path)`, `NewConn(io.ReadWriteCloser)`, `Receive(ctx)`, `Send(ctx, packet)`, `Close()` | 57600 baud serial and TCP via `net.Conn`. A controller request must preserve unrelated incoming telemetry. |
-
-This proposed example requires the Phase 3 profile API. It reads a single
-known radio packet inside a function returning an error.
+The following example reads one known radio packet inside a function
+returning an error. See the [runnable examples](eep/profile_test.go) for
+decoding a CO2 measurement and building an actuator command.
 
 ```go
 profile, err := eep.ParseProfile("D2-14-41")
@@ -224,12 +223,54 @@ Reuse one decoder for the lifetime of a stream. In a continuous loop, dispatch
 by type before decoding radio metadata and choose the configured profile
 for each sender.
 
-### Open decisions
+### Selecting and building messages
 
-1. **Profile catalog.** Embed the shared XML once with `go:embed`. While
-   Python still uses `enocean/protocol/EEP.xml`, a small Go package in that
-   directory can expose the embedded data to `eep`. Keep the core independent
-   of this package.
-2. **Teach-in policy.** Python answers UTE queries automatically by default.
-   Propose explicit opt-in for automatic replies in Go. Preserve the ability to
-   build the same reply bytes manually. Confirm this default before Phase 4.
+- `Decode` returns fields in XML order. Each reading contains `Shortcut`,
+  `Raw`, `Value`, `Description` and `Unit`. Values are scaled `float64`
+  measurements, `string` enum labels or `bool` status flags.
+- Commands are inferred from the payload length and command bits.
+  `DecodeWith(radio, eep.Selector{Command: 2})` also verifies the expected
+  command. A5-20-01 needs an explicit `Direction` of 1 or 2 because the same
+  payload can represent a valve report or a setpoint. Python defaults to
+  the first layout when the selector is absent.
+- `Encode` accepts an `eep.Transmission`. Supply the sender, destination
+  (`esp3.Broadcast` for all receivers), selector and a map of values by
+  shortcut. Set `Learn` for a 1BS or 4BS learn telegram. Set `Selector.Command`
+  for command profiles. Go writes the command bits even if the XML defines
+  them only at profile level. Use an integer for a range or repeated enum
+  label. Named items also accept a unique, exact XML description.
+- Unknown shortcuts, inconsistent commands, undefined enum codes and
+  out-of-scale inputs fail explicitly. Unspecified fields start at zero.
+  Supply a day and month, weekday or controller mode in layouts where
+  these fields have no zero code.
+  Check errors with `errors.Is` and `eep.ErrProfile`, `eep.ErrLayout`,
+  `eep.ErrValue` or `esp3.ErrInvalidData`.
+
+### Compatibility and checks
+
+The catalog's VLD `bits` attribute counts bytes. D2-14-41 omits the length,
+so the highest field offset and size determine its nine bytes. For D2-05-00
+the one-byte and four-byte layouts use different command offsets. Fixed
+length telegrams always use their ERP1 size.
+
+Numeric encoding truncates like Python unless the input exactly matches
+the decoded value of a neighboring integer tick. This preserves the
+A5-38-08 timer at raw 21845 after decoding and re-encoding. Its zero code
+means no time specified and returns exactly zero.
+
+The [vector tests](eep/vectors_test.go) check all 211 fields in 68 layouts,
+rebuild their payloads and declared status bits, and compare the 13
+profile-based transmit frames byte for byte. Run the existing Go and Python
+checks plus `go test ./eep -run='^$' -fuzz='^FuzzDecodeProfile$' -fuzztime=15s`.
+Physical device testing remains pending.
+
+## Proposed transport API (Phase 4)
+
+The `transport` package would provide `OpenSerial(path)`,
+`NewConn(io.ReadWriteCloser)`, `Receive(ctx)`, `Send(ctx, packet)` and
+`Close()` for 57600 baud serial and TCP via `net.Conn`. Controller requests
+must preserve unrelated incoming telemetry.
+
+**Open decision.** Python automatically answers UTE queries by default.
+The proposal for Go is to require explicit opt-in for automatic replies
+and preserve manual reply construction. Confirm this default before Phase 4.
