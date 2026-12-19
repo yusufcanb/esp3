@@ -4,9 +4,9 @@ The goal is an independent Go module at `github.com/yusufcanb/esp3`. Consumers
 should be able to read and write EnOcean telegrams without a Python runtime.
 The Python package stays available during the port.
 
-**Current step — Phase 4.** [Equipment profiles](https://github.com/yusufcanb/esp3/pull/4)
-have merged. Serial and TCP communication is ready for review on
-`migration/transport`. Hardware verification remains open.
+**Current step — Phase 5.** [Serial and TCP communication](https://github.com/yusufcanb/esp3/pull/5)
+has merged. See [verification results and commands](VERIFICATION.md) for
+compatibility, benchmarks and the pending hardware checks.
 
 ## Branches and milestones
 
@@ -22,10 +22,10 @@ before opening every PR, including drafts, and before pushing follow-up changes.
 | 1. Framing | `migration/protocol` | Module builds. CRC-8, framing, stream recovery and round trips pass packet and stream vectors. Fuzz truncated and malformed inputs. | Merged in #2 |
 | 2. Telegrams | `migration/radio` | ERP1, RPS, 1BS, 4BS, VLD, sender and destination IDs, status, teach-in, UTE replies, response and event metadata match the reference. | Merged in #3 |
 | 3. Equipment profiles | `migration/eep` | Load all 57 profiles. Decode all 68 layouts and reproduce outbound frames, including command and direction selection. | Merged in #4 |
-| 4. Communication | `migration/transport` | Serial and TCP support concurrent send and receive, cancellation, base ID and version requests, and teach-in handling. Test with simulated peers. | Ready for review |
-| 5. Verification | `migration/testing` | Run compatibility, race, fuzz and benchmark checks. Record Linux ARM64 build results and a real serial device smoke test separately. | Planned |
-| 5. Automation | `migration/ci` | Run Go checks on migration PRs and retain Python checks during the transition. | Planned |
-| 5. Usage | `migration/docs` | Compile examples for receiving a reading, sending a command and handling teach-in. Document the migration and any differences. | Planned |
+| 4. Communication | `migration/transport` | Serial and TCP support concurrent send and receive, cancellation, base ID and version requests, and teach-in handling. Test with simulated peers. | Merged in #5 |
+| 5. Verification | `migration/testing` | Run compatibility, race, fuzz and benchmark checks. Record Linux ARM64 build results and a real serial device smoke test separately. | [Software checks passed](VERIFICATION.md). Hardware pending |
+| 5. Automation | `migration/ci` | Run Go checks on migration PRs and retain Python checks during the transition. | [Workflow and ARM64 timer fix](https://github.com/yusufcanb/esp3/pull/6) |
+| 5. Usage | `migration/docs` | Compile examples for receiving a reading, sending a command and handling teach-in. Document the migration and any differences. | [Examples](https://github.com/yusufcanb/esp3/tree/migration/docs) tested locally |
 | 6. Release review | `migration/golang` | Review the public API, hardware results and rollback path. Preserve the Python revision and seek approval for the final PR and release. | Planned |
 
 ## Reference behavior

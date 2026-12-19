@@ -72,22 +72,10 @@ func TestProfileVectors(t *testing.T) {
 			r := radio(t, tc.Frame)
 			before := bytes.Clone(r.Payload)
 			got, err := p.DecodeWith(r, tc.Selector)
-			if err != nil || len(got) != len(tc.Fields) {
-				t.Fatalf("decode: %v, got %d fields, want %d", err, len(got), len(tc.Fields))
+			if err != nil {
+				t.Fatal(err)
 			}
-			for i, want := range tc.Fields {
-				field := got[i]
-				if v, ok := want.Value.(float64); ok {
-					n, ok := field.Value.(float64)
-					if !ok || math.IsNaN(n) || math.Abs(n-v) > 1e-10*max(1, math.Abs(v)) {
-						t.Fatalf("%s value %#v, want %g", want.Shortcut, field.Value, v)
-					}
-					field.Value = v
-				}
-				if field != want {
-					t.Errorf("field %d: got %#v, want %#v", i, field, want)
-				}
-			}
+			checkReadings(t, got, tc.Fields)
 			if tc.Direction == 0 {
 				inferred, err := p.Decode(r)
 				if err != nil || !reflect.DeepEqual(inferred, got) {
@@ -102,6 +90,26 @@ func TestProfileVectors(t *testing.T) {
 	}
 	if len(profiles) != 57 || len(cases) != 68 || fields != 211 {
 		t.Fatalf("compared %d profiles, %d layouts, %d fields", len(profiles), len(cases), fields)
+	}
+}
+
+func checkReadings(t *testing.T, got, expected []eep.Reading) {
+	t.Helper()
+	if len(got) != len(expected) {
+		t.Fatalf("got %d fields, want %d", len(got), len(expected))
+	}
+	for i, want := range expected {
+		field := got[i]
+		if v, ok := want.Value.(float64); ok {
+			n, ok := field.Value.(float64)
+			if !ok || math.IsNaN(n) || math.Abs(n-v) > 1e-10*max(1, math.Abs(v)) {
+				t.Fatalf("%s value %#v, want %g", want.Shortcut, field.Value, v)
+			}
+			field.Value = v
+		}
+		if field != want {
+			t.Errorf("field %d: got %#v, want %#v", i, field, want)
+		}
 	}
 }
 
