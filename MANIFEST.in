@@ -1,0 +1,5 @@
+include tests/test_compatibility.py
+include testdata/packets.json
+include testdata/profiles.json
+include testdata/streams.json
+include testdata/transmit.json
