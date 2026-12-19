@@ -353,3 +353,10 @@ The [connection tests](transport/conn_test.go) use loopback TCP and in-memory
 peers. The [Linux serial test](transport/serial_linux_test.go) exercises a
 pseudo-terminal, including cancellation with a full output buffer. Real
 serial devices and over-the-air teach-in remain to be verified in Phase 5.
+
+## Release review (Phase 6)
+
+The [release review](RELEASE_REVIEW.md) covers the public API, consuming
+the module outside this repository, hardware checks and recovery of the
+original Python revision. The release recommendation is pending hardware
+results and maintainer approval.
