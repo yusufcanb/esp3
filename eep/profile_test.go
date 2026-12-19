@@ -147,6 +147,38 @@ func TestScaleAndTimer(t *testing.T) {
 	}
 }
 
+// Python rounds the product before adding the 0.1 second offset. A fused
+// multiply-add would decode tick 43 as 4.3 and encode this reading as 42.
+func TestTimerPrecision(t *testing.T) {
+	p := profile(t, "A5-38-08")
+	const seconds = 4.299999999999999
+	r := esp3.Radio{RORG: esp3.RORG4BS, Payload: []byte{1, 0, 43, 8}}
+	fields, err := p.Decode(r)
+	if err != nil || len(fields) < 2 || fields[1].Shortcut != "TIM" || fields[1].Value != seconds {
+		t.Fatalf("timer decode: %+v, %v", fields, err)
+	}
+	for _, tc := range []struct {
+		value float64
+		tick  byte
+	}{
+		{seconds, 43},
+		// Values genuinely below a tick still truncate.
+		{math.Nextafter(seconds, 0), 42},
+	} {
+		packet, err := p.Encode(eep.Transmission{
+			Sender: 1, Destination: esp3.Broadcast, Selector: eep.Selector{Command: 1},
+			Values: map[string]any{"TIM": tc.value},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := packet.Radio()
+		if err != nil || !bytes.Equal(got.Payload, []byte{1, 0, tc.tick, 8}) {
+			t.Fatalf("timer %g: got %x, want tick %d: %v", tc.value, got.Payload, tc.tick, err)
+		}
+	}
+}
+
 func ExampleProfile_Decode() {
 	p, err := eep.ParseProfile("A5-09-09")
 	if err != nil {
