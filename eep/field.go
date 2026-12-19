@@ -43,7 +43,11 @@ func (f *field) scaled(raw float64) float64 {
 		return 0
 	}
 	r, s := f.Range, f.Scale
-	return (s.Max-s.Min)/(r.Max-r.Min)*(raw-r.Min) + s.Min
+	// Match Python's rounding between multiply and add. The explicit
+	// conversion prevents fusion on ARM64, where a one-bit difference
+	// can change the raw tick chosen by encode.
+	step := (s.Max - s.Min) / (r.Max - r.Min)
+	return float64(step*(raw-r.Min)) + s.Min
 }
 
 func (f *field) decode(raw uint32) (any, error) {
