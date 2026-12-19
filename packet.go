@@ -1,5 +1,5 @@
 // Package esp3 reads and writes EnOcean Serial Protocol 3 frames.
-// It preserves unknown packet types and leaves telegram interpretation to callers.
+// It preserves raw packets and provides typed ERP1, response and event views.
 package esp3
 
 import (
