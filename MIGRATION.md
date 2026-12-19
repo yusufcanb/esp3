@@ -4,9 +4,9 @@ The goal is an independent Go module at `github.com/yusufcanb/esp3`. Consumers
 should be able to read and write EnOcean telegrams without a Python runtime.
 The Python package stays available during the port.
 
-**Current step — Phase 3.** [Go radio telegrams](https://github.com/yusufcanb/esp3/pull/3)
-have merged. Equipment profiles are ready for review on `migration/eep`.
-Communication with serial and TCP devices follows in Phase 4.
+**Current step — Phase 4.** [Equipment profiles](https://github.com/yusufcanb/esp3/pull/4)
+have merged. Serial and TCP communication is ready for review on
+`migration/transport`. Hardware verification remains open.
 
 ## Branches and milestones
 
@@ -21,8 +21,8 @@ before opening every PR, including drafts, and before pushing follow-up changes.
 | 0. Reference behavior | `migration/baseline` | Python tests pass, reference frames and catalog are verified, framing API agreed | Merged in #1 |
 | 1. Framing | `migration/protocol` | Module builds. CRC-8, framing, stream recovery and round trips pass packet and stream vectors. Fuzz truncated and malformed inputs. | Merged in #2 |
 | 2. Telegrams | `migration/radio` | ERP1, RPS, 1BS, 4BS, VLD, sender and destination IDs, status, teach-in, UTE replies, response and event metadata match the reference. | Merged in #3 |
-| 3. Equipment profiles | `migration/eep` | Load all 57 profiles. Decode all 68 layouts and reproduce outbound frames, including command and direction selection. | Ready for review |
-| 4. Communication | `migration/transport` | Serial and TCP support concurrent send and receive, cancellation, base ID and version requests, and teach-in handling. Test with simulated peers. | Planned |
+| 3. Equipment profiles | `migration/eep` | Load all 57 profiles. Decode all 68 layouts and reproduce outbound frames, including command and direction selection. | Merged in #4 |
+| 4. Communication | `migration/transport` | Serial and TCP support concurrent send and receive, cancellation, base ID and version requests, and teach-in handling. Test with simulated peers. | Ready for review |
 | 5. Verification | `migration/testing` | Run compatibility, race, fuzz and benchmark checks. Record Linux ARM64 build results and a real serial device smoke test separately. | Planned |
 | 5. Automation | `migration/ci` | Run Go checks on migration PRs and retain Python checks during the transition. | Planned |
 | 5. Usage | `migration/docs` | Compile examples for receiving a reading, sending a command and handling teach-in. Document the migration and any differences. | Planned |
@@ -86,7 +86,7 @@ Never regenerate expected values from the Go implementation being evaluated.
 
 ## Go framing (Phase 1)
 
-The module requires Go 1.22 or later and uses the standard library. The
+The module requires Go 1.22 or later. Framing uses the standard library. The
 [runnable decoder example](decoder_test.go) reads a controller base ID request.
 Choose an entry point according to who owns the input buffer.
 
@@ -264,13 +264,92 @@ profile-based transmit frames byte for byte. Run the existing Go and Python
 checks plus `go test ./eep -run='^$' -fuzz='^FuzzDecodeProfile$' -fuzztime=15s`.
 Physical device testing remains pending.
 
-## Proposed transport API (Phase 4)
+## Serial and TCP communication (Phase 4)
 
-The `transport` package would provide `OpenSerial(path)`,
-`NewConn(io.ReadWriteCloser)`, `Receive(ctx)`, `Send(ctx, packet)` and
-`Close()` for 57600 baud serial and TCP via `net.Conn`. Controller requests
-must preserve unrelated incoming telemetry.
+Import `github.com/yusufcanb/esp3/transport`. Give each connection exclusive
+use of a fresh controller stream with no outstanding commands or replies.
+Close it before reconnecting. ESP3 responses carry no transaction ID, so
+another sender's reply could otherwise be mistaken for the current one.
 
-**Open decision.** Python automatically answers UTE queries by default.
-The proposal for Go is to require explicit opt-in for automatic replies
-and preserve manual reply construction. Confirm this default before Phase 4.
+| Entry point | Behavior |
+| --- | --- |
+| `OpenSerial(path)` | Opens the device at 57600 baud, 8 data bits, no parity and one stop bit. |
+| `DialTCP(ctx, address)` | Connects to a serial bridge using a host and port. |
+| `NewConn(stream)` | Takes ownership of an accepted TCP connection or other full-duplex stream. Closing the stream must interrupt concurrent reads and writes. |
+| `Receive(ctx)` | Returns the next radio telegram, event, unsolicited response or recoverable frame error. |
+| `Send(ctx, packet)` | Writes a host request and waits for a successful controller reply. |
+| `Request(ctx, packet)` | Also returns the response data and optional bytes. For a nonzero return code, it returns both the response and a `*transport.ControllerError`. |
+| `BaseID(ctx)`, `Version(ctx)` | Read the controller's base ID and version details. A successful `CO_WR_IDBASE` invalidates the cached ID. |
+
+For incoming TCP traffic, call `net.Listen`, accept a client and pass the
+accepted `net.Conn` to `NewConn`. Bind the address explicitly. A reconnect
+starts a new decoder and clears the cached base ID.
+
+**Automatic teach-in is on by default**, matching the Python setting.
+Use `transport.WithAutoTeachIn(false)` when opening a connection for passive
+monitoring or manual replies. The following example reads controller details
+without accepting teach-in queries.
+
+```go
+conn, err := transport.OpenSerial(path, transport.WithAutoTeachIn(false))
+if err != nil {
+    return err
+}
+defer conn.Close()
+ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+defer cancel()
+id, err := conn.BaseID(ctx)
+if err != nil {
+    return err
+}
+fmt.Println(id)
+return nil
+```
+
+In automatic mode the original query is still delivered to `Receive`.
+The worker uses the controller's base ID and accepts valid teach-in or
+unspecified requests addressed to that ID or broadcast. It skips replies,
+deletions, self-originated queries and queries requesting no response.
+The [500 ms send window](https://www.enocean-alliance.org/wp-content/uploads/2020/07/EnOcean-Equipment-Profiles-3-1.pdf#page=26)
+starts when the reader decodes the query. Time spent waiting behind another
+command counts toward that limit. A late query expires without a radio reply.
+The host can bound the write time, but the serial bridge and radio add
+latency that must be checked on the actual device.
+The controller can still acknowledge a timely write afterward. Deferred
+automatic exchanges have a final deadline one second after the send window.
+`Receive` reports automatic reply failures, including expired queries.
+Applications maintain their own device registry.
+
+### Concurrency and recovery
+
+- One reader keeps processing radio packets and events during commands.
+  Requests run one at a time, including automatic replies.
+  Consume incoming packets continuously. The queues hold 128 incoming
+  results and 16 pending teach-in requests. Overflow closes the stream with
+  `transport.ErrQueueFull` and leaves buffered results available.
+- The [ESP3 response window](https://www.enocean.com/wp-content/uploads/Knowledge-Base/EnOceanSerialProtocol3-1.pdf#page=14)
+  is 500 ms after a successful write. A valid
+  [`COMMAND_ACCEPTED`](https://www.enocean.com/wp-content/uploads/Knowledge-Base/EnOceanSerialProtocol3-1.pdf#page=102)
+  defers completion until the final response. The reader accepts a one-byte
+  flag or a flag followed by a two-byte estimate. Use a context deadline
+  to bound the entire operation, including the write and any deferred work.
+- Canceling a receive or a queued request leaves the connection usable.
+  A write error, missing acknowledgement or cancellation of an active
+  exchange closes it. This prevents a late response from satisfying a new
+  request. Reconnect after a terminal error. A header or data CRC error or
+  empty frame is recoverable by calling `Receive` again.
+
+### Dependencies and verification
+
+Serial support uses `golang.org/x/sys` for operating system calls. On Linux,
+macOS, FreeBSD and OpenBSD, the `unix` package configures the terminal while
+Go's poller handles nonblocking I/O. On Windows, the `windows` package
+provides overlapped I/O and `CancelIoEx` to interrupt blocked reads and
+writes before releasing the handle. TCP, framing and profile logic use the
+standard library. Other platforms can supply a compatible stream to `NewConn`.
+
+Run `go test -race -count=5 ./transport` in addition to the earlier checks.
+The [connection tests](transport/conn_test.go) use loopback TCP and in-memory
+peers. The [Linux serial test](transport/serial_linux_test.go) exercises a
+pseudo-terminal, including cancellation with a full output buffer. Real
+serial devices and over-the-air teach-in remain to be verified in Phase 5.
